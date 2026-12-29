@@ -45,9 +45,9 @@ After `@@ id` come five lines: group, label, headline, accent phrase (exactly as
 
 | Block | What it holds |
 |---|---|
-| `#set` | `layout`, `size` [w, h], `frame`, `at`, `big` (a larger headline), `presses` (how many times Enter has something new; the picture test presses that many) |
+| `#set` | `layout`, `size` [w, h], `frame`, `at`, `big` (a larger headline), `presses` (how many times Enter has something new; the picture test presses that many), `wait` (extra seconds before each picture, for a scene that takes longer than two to play) |
 | `#ctl` | controls under the words. `{seg key n}` makes a row of n buttons and `{pick key n}` a list of n; their words come from `extra.key`. Or write HTML: `<div class="row" data-r><button class="btn" id="prices-go"></button></div>` with `data-c="extra.go"` for the words |
-| `#over` | HTML on top of the drawing, for real text boxes. Place it with `calc(var(--u) * 120)`, where `--u` is one drawing unit (panel layouts) |
+| `#over` | HTML on top of the drawing, for real text boxes. Place it with `left:calc(var(--x0) + var(--u) * 120); top:calc(var(--y0) + var(--u) * 80)`. `--u` is one drawing unit, in every layout |
 | `#stage` | replaces the drawing's box: for a WebGL canvas or a slide made of HTML |
 | `#section` | replaces the whole slide |
 | `#extra` | every word the drawing uses. Read with `T('rows.0.1')`, live, so an edit on the page shows at once |
@@ -62,7 +62,7 @@ After `@@ id` come five lines: group, label, headline, accent phrase (exactly as
 | `half`, `half-left` | the drawing fills that side to the edges | 1080 x 1000, cropped to fit |
 | `full` | the drawing fills the screen, the words lie on it. `at`: `tl tr l r bl br c` | 1920 x 1080, cropped to fit |
 
-In a cropped layout, `s.see` is the part of the drawing that's on screen, and `L.zone(ID)` is the box the words take. Place things from those, keep words 90 units from the edges, and don't put drawn words behind the slide's own.
+In a cropped layout, `s.see` is the part of the drawing that's on screen, and `L.zone(ID)` is the box the words take. Place things from those, keep words 90 units from the edges, and don't put drawn words behind the slide's own. To line a drawing up with the headline, start it at `L.zone(ID).x`.
 
 ## A scene
 ```js
@@ -82,7 +82,7 @@ Each scene runs in its own function with `ID`, `T(key)` and `C` (the colours) re
 | Call | What it does |
 |---|---|
 | `L.pick(ID, sel, i => ...)` | buttons; Enter presses the next, and it goes back to the first after you leave |
-| `const st = L.steps(ID, n, { go, on })` | Enter walks through n steps and starts again. `st.i` is the step, `st.te(i)` seconds since step i (or -1). Put `st.t = t` first in draw and pass `{ show: st.show }` |
+| `const st = L.steps(ID, n, { go, words, on })` | Enter walks through n steps and starts again. `go` is a button that does the same, and `words: 'go'` gives it the words `extra.go[step]`, so it always says what happens next. `st.i` is the step, `st.te(i)` seconds since step i (or -1). Put `st.t = t` first in draw and pass `{ show: st.show }` |
 | `L.next[ID] = () => ...` | your own Enter |
 | `L.keys[ID] = n => ...` | the number keys 1 to 9, for votes |
 | `L.stage(ID, draw, { show, grab, drag, drop, cursor, clear })` | `grab(p)` says if a drag can start at p; `drag(p, first)` runs as it moves. **Leave the thing where it was dropped.** `clear` stops the panel colour being painted |
@@ -141,7 +141,7 @@ Aim for 60 frames a second at 1920 x 1080, never under 45.
 ## Traps we've fallen into
 - A handle that returns to a default when released. Store its place.
 - Something focused off-screen: the browser scrolls to it and the deck changes slide. Use `focus({ preventScroll: true })`.
-- Typing on a slide: put it in an `input`, `textarea` or `contenteditable`, and the deck's keys leave it alone. Show pasted words as text, never as HTML.
+- Typing on a slide: put it in an `input`, `textarea` or `contenteditable`, and the deck's keys leave it alone. Escape leaves the box; say so in the notes. Show pasted words as text, never as HTML.
 - `</script` inside a string is made safe by the build, but don't split a script to include one.
 - An element id the page already uses (`top`, `bottom`, `count`, `edit`). Start every id with the slide's.
 - A style in `#css` without the slide's id changes the whole deck. The build stops it.

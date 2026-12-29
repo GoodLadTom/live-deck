@@ -39,7 +39,7 @@
     const st = P.makeStage(cv, { ...(cover ? { dynamic: true } : { W, H }), DW: W, DH: H,
       onShow(s) { s.t = 0; if (o.show) o.show(K, s); },
       draw(c, t, s) {
-        K.dt = Math.min(.05, s.dt || .016); me.hits = []; now = me; c.clearRect(0, 0, s.W, s.H); const [k, x, y] = fit(s); c.save(); c.translate(x, y); c.scale(k, k); c.k = s.scale * k; s.see = { x: -x / k, y: -y / k, w: s.W / k, h: s.H / k };
+        K.dt = Math.min(.05, s.dt || .016); me.hits = []; now = me; c.clearRect(0, 0, s.W, s.H); const [k, x, y] = fit(s); c.save(); c.translate(x, y); c.scale(k, k); c.k = s.scale * k; s.see = { x: -x / k, y: -y / k, w: s.W / k, h: s.H / k }; if (cover && s.u0 !== k + x + y) { s.u0 = k + x + y; const z = cv.parentNode.style; z.setProperty('--u', k + 'px'); z.setProperty('--x0', x + 'px'); z.setProperty('--y0', y + 'px'); }
         if (!o.clear && !cover && cv.parentNode.dataset.frame !== 'bare') { c.fillStyle = C.s1; c.fillRect(0, 0, W, H); } draw(c, t, K, s); c.restore(); } });
     const at = e => { const p = P.stagePoint(st, e), [k, x, y] = fit(st); return [(p[0] - x) / k, (p[1] - y) / k]; };
     let held = false, moved = false, from = null; if (o.grab) cv.style.touchAction = 'pan-y';
@@ -61,9 +61,11 @@
     const at = () => B.findIndex(b => b.classList.contains('on')); L.next[id] = () => B[(at() + 1) % B.length].click(); L.leave(id, () => { if (at() !== 0) B[0].click(); });
   };
   // steps: Enter (or the button o.go) goes to the next, and after the last it starts again. s.te(i) = seconds since step i, or -1. Use s.t = t in draw and { show: s.show }
+  // o.words: a list in #extra with the button's words for each step, first one included
   L.steps = (id, n, o = {}) => {
-    const s = { i: 0, t: 0, T: Array(n + 1).fill(-99) }; s.set = i => { for (let j = s.i + 1; j <= i; j++) s.T[j] = s.t; s.i = i; if (!i) s.T.fill(-99); if (o.on) o.on(i); };
-    s.te = i => s.i >= i ? s.t - s.T[i] : -1; s.next = () => s.set((s.i + 1) % (n + 1)); s.show = () => { s.T.fill(-99); }; L.next[id] = s.next; L.leave(id, () => s.set(0)); if (o.go) $(o.go).addEventListener('click', s.next); return s;
+    const btn = o.go && $(o.go), lab = () => { if (btn && o.words) btn.textContent = L.t(id, o.words + '.' + s.i); }; if (o.words) addEventListener('input', () => setTimeout(lab, 0));
+    const s = { i: 0, t: 0, T: Array(n + 1).fill(-99) }; s.set = i => { for (let j = s.i + 1; j <= i; j++) s.T[j] = s.t; s.i = i; if (!i) s.T.fill(-99); lab(); if (o.on) o.on(i); };
+    s.te = i => s.i >= i ? s.t - s.T[i] : -1; s.next = () => s.set((s.i + 1) % (n + 1)); s.show = () => { s.T.fill(-99); }; L.next[id] = s.next; L.leave(id, () => s.set(0)); if (btn) btn.addEventListener('click', s.next); lab(); return s;
   };
 
   /* ---------- drawing words and plain shapes ---------- */
@@ -166,7 +168,8 @@
   L.copy = (sel, txt) => { const b = $(sel); let was = '', tm = 0; L.copies.push(sel); b.addEventListener('click', () => { const s = txt(), ok = () => { if (!tm) was = b.textContent; clearTimeout(tm); b.textContent = (DECK.words || {}).copied || 'Copied'; tm = setTimeout(() => { b.textContent = was; tm = 0; }, 1400); }, old = () => { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0'; document.body.appendChild(a); a.focus({ preventScroll: true }); a.select(); document.execCommand('copy'); a.remove(); ok(); }; navigator.clipboard ? navigator.clipboard.writeText(s).then(ok, old) : old(); }); };
   const typing = e => e.target && e.target.closest && e.target.closest('input:not([type=range]),textarea,[contenteditable]');
   function key(e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || typing(e)) return false; const k = e.key;
+    if (e.key === 'Escape' && typing(e)) { e.target.blur(); return true; }   // Escape leaves a text box, so the arrows move the deck again
+    if (e.metaKey || e.ctrlKey || e.altKey || typing(e)) return false; const k = e.key; if (e.repeat && /^(Enter|[a-z1-9])$/i.test(k)) { e.preventDefault(); return true; }   // a key held down counts once
     if (k === 'Enter') { e.preventDefault(); if (L.next[P.current()]) L.next[P.current()](); return true; }
     if (/^t$/i.test(k)) L.flip(); else if (/^s$/i.test(k)) L.notes(); else if (/^e$/i.test(k)) L.edit(); else if (/^[1-9]$/.test(k) && L.keys[P.current()]) L.keys[P.current()](+k); else return false; return true;
   }
@@ -174,6 +177,6 @@
   addEventListener('keydown', e => { if (e.target.closest && e.target.closest('[contenteditable]')) e.stopPropagation(); }, true);   // someone typing on a slide must not move the deck
   L.start = () => {
     $$('img[data-a]').forEach(im => { im.src = ASSETS[im.dataset.a]; }); setTheme(root.dataset.theme); $('#theme-btn').onclick = L.flip;
-    $$('section.step').forEach(s => { const lg = $$('.logo-reveal', s); P.on(s.id, () => { lg.forEach(x => { x.classList.remove('show'); void x.offsetWidth; x.classList.add('show'); }); drawNotes(); if (panel && panel.classList.contains('on')) fillEdit(); }); });
+    $$('section.step').forEach(s => { const lg = $$('.logo-reveal', s); P.on(s.id, () => { root.dataset.here = s.id; lg.forEach(x => { x.classList.remove('show'); void x.offsetWidth; x.classList.add('show'); }); drawNotes(); if (panel && panel.classList.contains('on')) fillEdit(); }); });
   };
 })();

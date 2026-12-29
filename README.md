@@ -2,7 +2,7 @@
 
 A Claude Code skill for making live presentations. Every slide is a working scene drawn in JavaScript, worked out from what its words say. The presenter presses Enter or drags something, and the slide shows the idea happening. A finished deck is one HTML file.
 
-**Early version.** The tools pass their own tests. The whole process is still being tried on new decks, so expect changes.
+**Early version.** It has been tried from start to finish on one new deck, and that deck passed every test. Expect changes.
 
 ## Why it's different
 The skill has no templates for pictures or animations. It holds a method, drawing tools and tests. It also keeps a record of the decks you make, and `fresh.py` fails a new deck if its page design, scenes or code are too close to an earlier one.

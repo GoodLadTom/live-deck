@@ -12,6 +12,7 @@ with sync_playwright() as p:
         ok('down moves exactly one slide', seen == ids, [x for x, y in zip(seen, ids) if x != y][:4]); back = []
         for i in ids[::-1][1:6]: back.append(go('ArrowUp', i))
         ok('up goes back one at a time', back == ids[::-1][1:6]); ok('Home', go('Home', ids[0]) == ids[0]); ok('End', go('End', ids[-1]) == ids[-1])
+        held = g.evaluate("i=>{const was=L.next[i];let n=0;L.next[i]=()=>n++;for(let k=0;k<6;k++)dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',repeat:k>0}));L.next[i]=was;return n}", cur()); ok('Enter held down counts once', held == 1, held)
         ok('Enter works on every slide', g.evaluate('[...document.querySelectorAll("section.step")].every(s=>L.next[s.id])'), g.evaluate('[...document.querySelectorAll("section.step")].map(s=>s.id).filter(i=>!L.next[i])'))
     if 'b' in part:
         k = min(4, len(ids) - 2); other = {'light': 'dark', 'dark': 'light'}[FL]

@@ -11,7 +11,7 @@ def a(d):
 def b(d): d.go('list'); d.ok('copies all six lines', len(d.copied('#list-copy').splitlines()) == 6)
 run(a=a, b=b)
 ```
-Calls: `go(id)`, `enter(n)`, `words()`, `soon(name, words)`, `click(x, y)` and `drag((x, y), (x, y))` in the drawing's units, `press(selector)`, `copied(selector)`, `js(code)`, `ok(name, true or false, what it was)`. Split a long file into parts (a, b, c) so they run side by side. Test leaving halfway, coming back, and pressing twice quickly.
+Calls: `go(id)`, `enter(n)`, `words()` (in the order they're drawn, not the order they're read, so test for short pieces), `soon(name, words)`, `click(x, y)` and `drag((x, y), (x, y))` in the drawing's units, `press(selector)`, `copied(selector)`, `js(code)`, `ok(name, true or false, what it was)`. Split a long file into parts (a, b, c) so they run side by side. Test leaving halfway, coming back, and pressing twice quickly.
 
 ## 2. All the tests
 ```
@@ -26,6 +26,7 @@ What `shoot.py` says, and what to do:
 | It says | It means | Usual fix |
 |---|---|---|
 | `collide` | two pieces of text overlap | move one, or fade the back one fully. One card lying over another on purpose goes in `allow.json` |
+| `faint` | words that can hardly be told from what's behind them, or that something covers | more contrast, or fade them out fully |
 | `edge` | text runs out of the drawing | `E.fit`, or wrap it |
 | `bars` | something is under the bar or the progress | move it in, with `s.see` |
 | `small` | under 11 pixels at that size | bigger type, fewer words |
@@ -40,11 +41,11 @@ What `shoot.py` says, and what to do:
 ```
 python _build/kit/scripts/sheet.py _build/shots/1920_light
 ```
-Two pictures to a sheet, 1760 wide. **Open every sheet.** At smaller sizes faults can't be seen. Look at dark and at 1280 x 720 too; four to a sheet is enough there: `sheet.py <folder> 4 2 860`.
+Two pictures to a sheet, 1760 wide. **Open every sheet, for all three sizes.** 1440 x 900 is a different shape, so its faults are its own: the trial deck's worst one was only there. At smaller sizes on the page, faults can't be seen.
 
 Mark each slide with the nine questions in STANDARD.md. Then put all the first states on one page (`sheet.py <folder> 30 5 380`) and look at the deck as a whole: do any two slides look like the same slide? Does the page look like an earlier deck?
 
-Look for what tests can't see: a crooked line-up, a label that isn't centred, an ugly wrap, a logo too small for its box, a scene that's correct and dull.
+Look for what tests can't see: button words that don't match what happens next, a shape cut off by the edge of its drawing, letters drawn backwards on something turned round in 3D, a crooked line-up, a label that isn't centred, an ugly wrap, a logo too small for its box, a scene that's correct and dull.
 
 ## 4. Smoothness and staying power
 Run these alone, after everything else has finished:

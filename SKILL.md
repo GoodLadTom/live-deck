@@ -19,6 +19,7 @@ Two things matter equally:
 7. The words are the client's, or are true and sourced. Nothing is invented.
 
 ## The work, in order
+Once the deck exists, run every script from the deck's own copy, `_build/kit/scripts/`, with the deck's folder as the current folder. `fresh.py` there still reads and writes the skill's record of past decks.
 
 ### 1. Read everything, then look at the bar
 Read the whole source: words, speaker notes, linked files, spreadsheets. `scripts/source.py` takes the words and notes out of a .pptx, .docx, .html or .pdf. If you're remaking someone's deck, **take the words and nothing else**. Don't let its layouts, icons, colours or picture ideas in. Copying the old look is the most common way to fail.
@@ -35,7 +36,7 @@ It puts a copy of the tools in `<deck>/_build/kit`, so the deck can always be re
 
 ### 3. Choose the design and write the plan
 Read [DESIGN.md](references/DESIGN.md) and [SCENES.md](references/SCENES.md).
-- `fresh.py suggest` gives four page designs far from the recent decks. Choose one that suits the subject and write `src/design.json`, then `src/design.css` for its own character.
+- `python _build/kit/scripts/fresh.py suggest` gives four page designs far from the recent decks. Choose one that suits the subject and write `src/design.json`, then `src/design.css` for its own character.
 - Write `src/plan.json`: the deck's world, its opening, and for every slide the scene, what the presenter presses, and the real things that fill it.
 - `fresh.py plan` checks the plan is varied and shows the nearest earlier scenes. Change yours until it passes. Fixing a dull idea here costs a sentence; fixing it later costs a scene.
 

@@ -33,6 +33,12 @@ Those keys change the furniture. These make it a new design, so decide each one 
 
 Shared parts (this deck's window, page, person or tag) go in `src/helpers.js`. Write them new. Two decks that both show an email should show it in clearly different ways.
 
+**Shades of a brand colour.** For the side of a key or the edge of a card, mix one: `E.mixHex(C.accent, C.hi, .25)` in a drawing, `color-mix(in oklab, var(--accent) 70%, var(--hi))` in CSS. Then it changes with the theme.
+
+**Buttons.** `.btn` is also used in the top bar. To restyle only the slides' buttons, write `main .btn`.
+
+**One slide in a solid colour.** A slide where the accent fills the screen is a strong change of pace. The bar and progress lie on top of it, so turn them too: `<html>` carries `data-here="<slide id>"`, so `[data-here=mind] #top{--hi:#fff;--text:#fff;--muted:#fff}` changes them for that slide only. Swap the logo the same way (`.lg-light`, `.lg-dark`).
+
 ## Taste
 - Fewer, larger things. One hero for each slide, with support around it.
 - Line things up. Check that text in a box is centred by looking at it, not by the numbers.
@@ -45,7 +51,7 @@ Shared parts (this deck's window, page, person or tag) go in `src/helpers.js`. W
 Every scene is drawn once, with tokens that change by themselves (BUILD.md). Look at both. What usually goes wrong in dark: a product window in its own real colours glares, a dark logo vanishes, and shadows stop separating things, so use an edge or a lighter surface.
 
 ## A brand
-`new.py` takes `example`, the name of a folder in `brands/`, or a path to one. A brand folder holds `light.json` and `dark.json` (or one `brand.json`, and the other theme is made from it), the logo files and `fonts/`. Copy `brands/example/` for the format. The colours need only `ground`, `text` and `accent`.
+`new.py` takes `example`, the name of a folder in `brands/`, or a path to one. A brand folder holds `light.json` and `dark.json` (or one `brand.json`, and the other theme is made from it), the logo files and `fonts/`. Copy `brands/example/` for the format. Make the folder first, then give its path to `new.py`, which copies it into the deck. A client you'll work for again goes in the skill's `brands/<name>`; a one-off can sit in the project's folder. The colours need only `ground`, `text` and `accent`.
 - Take the colours, fonts and logo from the client's guidelines or live site. Never guess.
 - Set `logo.file` in each theme to a version that can be seen on it. `functions.py b` fails a logo that can't.
-- Put the .woff2 files in `fonts/` and list them under `fonts.files`, or the deck needs the internet.
+- Put the font files (.woff2 is smallest; .ttf and .otf work) in `fonts/` and list them under `fonts.files`, or the deck needs the internet.

@@ -13,6 +13,7 @@ html{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .stage.fit{width:min(100cqw,calc(100cqh*var(--w)/var(--h)));container-type:inline-size;--u:calc(100cqw/var(--w))}
 .stage.fit canvas{aspect-ratio:var(--w)/var(--h)}
 .stage[data-frame=bare]{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.stage.fit{--x0:0px;--y0:0px}
 .field{position:absolute;inset:0;overflow:hidden}.field canvas{position:absolute;inset:0;width:100%;height:100%}
 .step[data-layout=left]{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.step[data-layout=left] .copy{order:2;justify-self:end}
 .step[data-layout=top],.step[data-layout=under]{grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vh,40px)}
