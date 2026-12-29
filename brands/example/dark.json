@@ -1,0 +1,63 @@
+{
+ "name": "Example",
+ "mode": "dark",
+ "colours": {
+  "ground": "#0D1210",
+  "surface": "#161D1A",
+  "text": "#EDF2F0",
+  "accent": "#2FBF93"
+ },
+ "fonts": {
+  "head": {
+   "family": "Inter Tight",
+   "weight": 600,
+   "tracking": -0.036,
+   "fallback": "Inter, system-ui, sans-serif"
+  },
+  "body": {
+   "family": "Inter",
+   "fallback": "system-ui, sans-serif"
+  },
+  "label": {
+   "family": "Inter",
+   "upper": false,
+   "tracking": 0,
+   "fallback": "system-ui, sans-serif"
+  },
+  "files": [
+   {
+    "family": "Inter",
+    "weight": 400,
+    "file": "fonts/Inter-400-latin.woff2"
+   },
+   {
+    "family": "Inter",
+    "weight": 500,
+    "file": "fonts/Inter-500-latin.woff2"
+   },
+   {
+    "family": "Inter",
+    "weight": 600,
+    "file": "fonts/Inter-600-latin.woff2"
+   },
+   {
+    "family": "Inter Tight",
+    "weight": 500,
+    "file": "fonts/InterTight-500-latin.woff2"
+   },
+   {
+    "family": "Inter Tight",
+    "weight": 600,
+    "file": "fonts/InterTight-600-latin.woff2"
+   }
+  ]
+ },
+ "corners": "soft",
+ "ground": "dots",
+ "locale": "en-GB",
+ "currency": "GBP",
+ "never": [
+  "emojis",
+  "made-up figures"
+ ]
+}
